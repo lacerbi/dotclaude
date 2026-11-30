@@ -63,11 +63,9 @@ Always pass these exact IDs with `-m`. Do not use the 6.2 versions of Astra or S
 - **Check.** The log's header names the model, the effort and the sandbox; read it once after starting. The report grows on disk through file-tool writes; stdout and any `-o` file hold only the short handback, separate from the report. Completion requires a successful exit, a completion reply and inspection of the saved document. A `max` run can take an hour.
 - **Keep.** A report the work relies on goes where the project keeps its analysis outputs, not in a temporary directory.
 
-## Antigravity agents
+## Gemini agents (Neon)
 
-"Neon" means Gemini 4 Neon, run through the Antigravity CLI (`agy`). Use one only when the user explicitly asks for a Gemini agent. Write its brief to a file as for Codex agents. It writes no files, so its final reply is the document, saved from stdout. Run it in the background:
-`agy -p 'Read and follow <brief.md>; reply with the complete document only.' --model gemini-4-neon-xhigh --effort xhigh --add-dir <dir> > <output.md> 2> <run.log>`
-To check which files it read, look at the `read_file` calls in its transcript, `~/.gemini/antigravity-cli/brain/<session>/.system_generated/logs/transcript_full.jsonl`.
+"Neon" means Gemini 4 Neon. Use a Gemini agent only when the user, or a plan or workflow the user approved, explicitly asks for one, and always through the `gemini` skill: the user runs the agent in a session of their own, from a brief you write.
 
 ## No memory system
 

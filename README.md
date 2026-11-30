@@ -18,6 +18,7 @@ See also the companion [Codex skills repository](https://github.com/lacerbi/dotc
 | [`/triage <feedback>`](skills/triage/SKILL.md) | Investigate feedback, validate issues, fix confirmed problems when requested | Explicit | - |
 | [`/handoff`](skills/handoff/SKILL.md) | Make work resumable from a clean checkout: commit/push, record in-flight async work, flag what isn't durable | Explicit | - |
 | [`/hpc`](skills/hpc/SKILL.md) | Launch and manage jobs on the HPC cluster | Explicit | Requires the `hpc` launcher tool |
+| [`/gemini [task]`](skills/gemini/SKILL.md) | Hand a task to a Gemini agent that the user runs in an Antigravity CLI session of their own: write its brief, give the user the line to paste, wait for its report and read it | Explicit | Needs the Antigravity CLI, in a session the user starts and controls |
 | [`/decision-board`](skills/decision-board/SKILL.md) | Put the points to decide on a private claude.ai page, answered and settled round by round | Auto | Needs the Artifact tools; offered in one line first |
 | [`/plain-english [file or text]`](skills/plain-english/SKILL.md) | Find "Claudish", English that only its writer can follow (words in private senses, labels the reader can't decode, compressed sentences, metaphors). Claude fixes its own drafts and texts it was asked to edit, and suggests rewrites for other text, keeping the meaning | Auto | `/doublecheck` uses its two checks by a fresh agent on long or important documents: one finds what a new reader can't follow, the other finds changes of meaning in rewrites |
 
@@ -59,14 +60,14 @@ local session.
 
 [`remote/`](remote/) holds the config for Claude Code's cloud containers and
 environments. [`remote/setup.sh`](remote/setup.sh) is the environment setup script:
-it clones this repository and installs the skills (minus `/hpc`, whose launcher is
-not available there), `bin/read-files` with its `toks` dependency, and
+it clones this repository and installs the skills (minus `/hpc` and `/gemini`, whose
+launcher and CLI are not available there), `bin/read-files` with its `toks` dependency, and
 [`remote/CLAUDE.md`](remote/CLAUDE.md) as the global `~/.claude/CLAUDE.md`.
 Every step is soft, so a failed install never blocks the session from starting.
 
 `remote/CLAUDE.md` is the root `CLAUDE.md` adapted for the cloud. It leaves out the
-Windows shell notes, the one-heavy-compute-agent rule, the Codex agents and memory
-sections and the HPC launcher location, adapts the Python environment rules to
+Windows shell notes, the one-heavy-compute-agent rule, the Codex agents, Gemini
+agents and memory sections and the HPC launcher location, adapts the Python environment rules to
 cloud VMs, and adds one rule of its own: Codex models named in requests or plans run
 as Claude models. A rule that applies in both places has to be edited in both files.
 
