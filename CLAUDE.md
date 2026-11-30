@@ -61,7 +61,7 @@ Always pass these exact IDs with `-m`. Do not use the 6.2 versions of Astra or S
   `codex exec -m gpt-6-astra -c model_reasoning_effort='"xhigh"' -s workspace-write -C <repo> --add-dir <output-directory> - < <brief.md> > <run.log> 2>&1`
   The workspace sandbox is broader than the brief's file-ownership rule: the agent may write only its assigned output. `--add-dir` covers an output directory outside the workspace. For a review that answers in its final reply and has no output file, use `-s read-only`, omit `--add-dir` and save the reply with `-o <review.md>`. Put `--search` before `exec` (`codex --search exec …`) when the task needs web sources.
 - **Check.** The log's header names the model, the effort and the sandbox; read it once after starting. The report grows on disk through file-tool writes; stdout and any `-o` file hold only the short handback, separate from the report. Completion requires a successful exit, a completion reply and inspection of the saved document. A `max` run can take an hour.
-- **Keep.** A report the work relies on goes where the project keeps its analysis outputs, not in a temporary directory.
+- **Keep.** A report the work relies on goes where the project keeps its analysis outputs, not in a temporary directory. The run log goes where the project's instructions say, and otherwise in the session's temporary directory.
 
 ## Gemini agents (Neon)
 
