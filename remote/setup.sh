@@ -5,8 +5,7 @@ SRC="$(mktemp -d)/dotclaude"
 if git clone --depth 1 https://github.com/lacerbi/dotclaude "$SRC"; then
   mkdir -p ~/.claude/skills ~/.claude/bin
   cp -r "$SRC/skills/." ~/.claude/skills/
-  # the hpc launcher and the Antigravity CLI are not installed in the cloud
-  rm -rf ~/.claude/skills/hpc ~/.claude/skills/gemini
+  rm -rf ~/.claude/skills/hpc  # the hpc launcher is not installed in the cloud
   cp "$SRC/bin/read-files" ~/.claude/bin/
   cp "$SRC/remote/CLAUDE.md" ~/.claude/CLAUDE.md \
     || echo "dotclaude has no remote/CLAUDE.md; no global CLAUDE.md installed" >&2

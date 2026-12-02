@@ -67,7 +67,9 @@ Always pass these exact IDs with `-m`. Do not use the 6.2 versions of Astra or S
 
 ## Gemini agents (Neon)
 
-"Neon" means Gemini 4 Neon. Use a Gemini agent only when the user, or a plan or workflow the user approved, explicitly asks for one, and always through the `gemini` skill: the user runs the agent in a session of their own, from a brief you write.
+"Neon" means Gemini 4 Neon, run through the Antigravity CLI (`agy`). Use one only when the user, or a plan or workflow the user approved, explicitly asks for a Gemini agent. Use the effort the user or the plan names, and `xhigh` when none is named; the effort goes both in the model ID (`gemini-4-neon-high`) and in `--effort`. Write its brief to a file as for Codex agents. `agy` may read only the beginning of a long `AGENTS.md`, so the brief states every rule the task needs. For a document, the brief gives the report's path as Agent-authored documents describes, and says that if the agent cannot write the file, it replies with the complete report instead. Run it in the background from the checkout's root (Bash syntax):
+`agy -p 'Read and follow <brief.md>.' --model gemini-4-neon-xhigh --effort xhigh --mode accept-edits --add-dir <dir> > <reply.md> 2> <run.log>`
+`--mode accept-edits` lets it write files without asking. Give `--add-dir` for each folder outside the checkout that it reads or writes. `<reply.md>` holds its final reply: the short handback, or the whole report if it could not write the file. Keep the report and the log as for Codex agents. To check which files it read and wrote, look at the `read_file`, `write_file` and `edit_file` calls in its transcript, the most recent `~/.gemini/antigravity-cli/brain/<session>/.system_generated/logs/transcript_full.jsonl` that names the brief.
 
 ## No memory system
 
