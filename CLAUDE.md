@@ -8,6 +8,10 @@ The user is on Windows PowerShell. `@'...'@` here-strings work only in the Power
 - **Local:** run unbuffered to a **uniquely-named** log (don't clobber a prior run): `python -u script.py > runs/run_$(date +%s).log 2>&1` (background ok), then Read/`tail -F` it. Filter when *reading* (`grep` the file), not in the run pipe.
 - **HPC:** don't hand-redirect — Slurm captures each job's stdout to its own per-jobid file (so no clobber across runs). Use `hpc logs <job> --once` / `-n N` for occasional dumps, or `hpc logs` to follow. The script still needs periodic `flush=True` so the Slurm log updates before the job ends.
 
+## Headless Chrome
+
+When you run Chrome headless (for example `chrome --headless=new --screenshot=...`), always pass `--user-data-dir=<folder>` with the same folder on every run, such as `$env:LOCALAPPDATA\chrome-headless-profile` in PowerShell (`$LOCALAPPDATA/chrome-headless-profile` in Bash). Without it, Chrome creates a new profile for each run, downloads the extensions this computer adds to every new profile, and leaves the downloaded files in `%TEMP%`. Chrome cannot run twice on one profile folder at once, so agents taking screenshots in parallel each need their own folder (add `-2`, `-3` to the name).
+
 ## Commit messages
 
 Leave the session link out of commit messages and pull request descriptions: no `Claude-Session:` trailer and no `claude.ai/code/session_…` URL. Keep the `Co-Authored-By:` line.
