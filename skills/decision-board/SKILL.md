@@ -47,7 +47,7 @@ The page renders before its data arrives and fills in live, so seeding after the
 - When the point is about exact text or code, show it as a short snippet, never a large amount. For an insertion or an edit, show the changed part with enough context around it, as a before-and-after `diff` block where it can.
 - Before asking a point, check the project's record, so a decided point isn't asked again. A point that reopens a settled decision names it, by title and id, and says what it would replace.
 - Nothing private goes on the page, which the user can share: no credentials, tokens or personal data.
-- Before a round opens, each new or rewritten card is read as the user would read it, with no source open, and rewritten wherever it leans on something it does not explain.
+- Before a round opens, each new or rewritten card is read as the user would read it, with no source open, and rewritten wherever it leans on something it does not explain. Write the cards by the `plain-english` skill, cards built from agents' texts included.
 
 ## Advisers
 
