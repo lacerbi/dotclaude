@@ -31,6 +31,7 @@
 !skills/plan/**
 !skills/task/**
 !skills/triage/**
+!skills/wakeup/**
 
 # Build artefacts inside published skills. Must stay below the `!skills/...` lines,
 # since the last matching rule wins.

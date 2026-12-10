@@ -17,6 +17,7 @@ See also the companion [Codex skills repository](https://github.com/lacerbi/dotc
 | [`/doublecheck [focus]`](skills/doublecheck/SKILL.md) | Verify all changes meet requirements and preserve correctness | Auto | - |
 | [`/triage <feedback>`](skills/triage/SKILL.md) | Investigate feedback, validate issues, fix confirmed problems when requested | Explicit | - |
 | [`/handoff`](skills/handoff/SKILL.md) | Make work resumable from a clean checkout: commit/push, record in-flight async work, flag what isn't durable | Explicit | - |
+| [`/wakeup <times> [instruction]`](skills/wakeup/SKILL.md) | Set timers that wake the session at the given times to start or resume work: overnight, when something outside is ready, or after the usage limit resets | Explicit | Timers live only in the running session. For the usage limit, set them before starting the task, for times after the reset |
 | [`/hpc`](skills/hpc/SKILL.md) | Launch and manage jobs on the HPC cluster | Explicit | Requires the `hpc` launcher tool |
 | [`/decision-board`](skills/decision-board/SKILL.md) | Put the points to decide on a private claude.ai page, answered and settled round by round | Auto | Needs the Artifact tools; offered in one line first |
 | [`/plain-english [file or text]`](skills/plain-english/SKILL.md) | Find "Claudish", English that only its writer can follow (words in private senses, labels the reader can't decode, compressed sentences, metaphors). Claude fixes its own drafts and texts it was asked to edit, and suggests rewrites for other text, keeping the meaning | Auto | `/doublecheck` uses its two checks by a fresh agent on long or important documents: one finds what a new reader can't follow, the other finds changes of meaning in rewrites |
@@ -42,6 +43,7 @@ See also the companion [Codex skills repository](https://github.com/lacerbi/dotc
 /triage "the login button doesn't work on mobile"
 /load src/config.ts src/utils.ts
 /handoff
+/wakeup 23:05, 4:10am
 ```
 
 ## Adding a skill
